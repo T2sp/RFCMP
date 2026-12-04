@@ -1,0 +1,270 @@
+\documentclass{ltjsarticle}
+
+%%%%%%%%%%packages%%%%%%%%%%
+%% colors and links
+\usepackage[svgnames]{xcolor}
+\usepackage{hyperref} 
+
+%% equations
+%%%% math
+\usepackage{amsmath,amsfonts,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{mathrsfs}
+\usepackage{bm}
+\usepackage{cancel}
+\usepackage{dsfont}
+%%%% physics
+\usepackage{siunitx}
+\usepackage{physics}
+%%%% chemistry
+\usepackage[version=3]{mhchem}
+
+%% positioning
+\usepackage{array}
+\usepackage{float}
+
+%% table
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{hhline}
+\usepackage{caption}
+\captionsetup{format=hang}
+\usepackage{subcaption}
+
+%% figure
+\usepackage{graphicx}
+\usepackage{tikz}
+
+%% decorations
+\usepackage{titlesec}
+\usepackage{picture}
+
+%% framing
+\usepackage{fancybox}
+\usepackage{boites}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,theorems,breakable}
+
+%% citation
+\usepackage{cite}
+
+%% miscellaneous
+%%%% comment
+\usepackage{comment}
+%%%% Japanese
+\usepackage{ascmac}
+\usepackage{listings} %日本語のコメントアウトをする場合jlisting（もしくはjvlisting）が必要
+\lstset{
+    basicstyle={\ttfamily},
+    identifierstyle={\small},
+    commentstyle={\smallitshape},
+    keywordstyle={\small\bfseries},
+    ndkeywordstyle={\small},
+    stringstyle={\small tfamily},
+    frame={tb},
+    breaklines=true,
+    columns=[l]{fullflexible},
+    numbers=left,
+    xrightmargin=0pt,
+    xleftmargin=27pt,
+    numberstyle={\scriptsize},
+    stepnumber=1,
+    lineskip=-0.5ex
+}
+
+%%macros
+\usepackage{mylogics}
+\usepackage{myalgebra}
+\usepackage{mygeometry}
+\usepackage{myQM}
+\usepackage{tabularx}
+\newcolumntype{Y}{>{\arraybackslash}X}
+
+%%%%%%%%%%optional settings%%%%%%%%%%
+\hypersetup{
+    colorlinks,citecolor=DarkGreen,linkcolor=DeepPink,linktocpage,unicode,
+    pdfauthor={Toshinori Takama},
+    pdftitle={timetable2025-mini-FH}
+}
+
+%%%%%図表並列%%%%%
+\makeatletter
+\newcommand{\figcaption}[1]{\def\@captype{figure}\caption{#1}}
+\newcommand{\tblcaption}[1]{\def\@captype{table}\caption{#1}}
+\makeatother
+
+%%%%%itemization%%%%%
+\renewcommand{\labelenumi}{\theenumi}
+\renewcommand{\theenumi}{(\arabic{enumi})} % 箇条書きをローマ数字に
+
+%%%%%%theorem environments%%%%%
+\newtheoremstyle{mystyle}%   % スタイル名
+    {}%                      % 上部スペース
+    {}%                      % 下部スペース
+    {\normalfont}%          % 本文フォント
+    {}%                      % インデント量
+    {\bf}%                  % 見出しフォント
+    {.}%                      % 見出し後の句読点
+    {\newline}%                     % 見出し後のスペース
+    {\underline{\thmname{#1}\thmnumber{#2}\thmnote{（#3）}}}%
+    % 見出しの書式 (can be left empty, meaning `normal')
+\theoremstyle{mystyle} % スタイルの適用
+
+\newtheorem{theorem}{定理}[section]
+\newtheorem{definition}{定義}[section]
+\newtheorem{proposition}[definition]{命題}
+\newtheorem{corollary}[theorem]{系}
+\renewcommand{\proofname}{証明}
+
+%proof
+\makeatletter % use at mark
+\renewcommand{\qedsymbol}{$\blacksquare$}
+\renewenvironment{proof}[1][\proofname]{\par
+    \pushQED{\qed}%
+    \normalfont \topsep6\p@\@plus6\p@\relax
+    \trivlist
+    \item[\hskip\labelsep
+        \itshape
+    \textbf{\underline{#1}}]\ignorespaces
+    % {\bf\underline{#1}\@addpunct{.}}]\ignorespaces % ピリオドあり
+}{%
+    \popQED\endtrivlist\@endpefalse
+}
+\makeatother % end at mark
+
+%%%%%%mathtools%%%%%
+\mathtoolsset{showonlyrefs=true} % 被参照数式のみ数式番号割り振り
+\numberwithin{equation}{section}
+
+\makeatletter
+\@addtoreset{equation}{section}
+\makeatother
+
+%%%%%%framing%%%%%
+
+\mathchardef\mhyphen="2D
+
+\newcommand{\lto}{\longrightarrow}
+\newcommand{\lmto}{\longmapsto}
+\newcommand{\btl}{\blacktriangleleft}
+\newcommand{\btr}{\blacktriangleright}
+
+\newcommand{\spkA}{山下真由子}
+% \newcommand{\spkB}{石毛新}
+% \newcommand{\spkC}{Tomohiro Shigemura}
+% \newcommand{\spkD}{名取雅生}
+% \newcommand{\spkE}{西中祐介}
+
+\newcommand{\instA}{Perimeter Institute for Theoretical Physics}
+% \newcommand{\instB}{KEK}
+% \newcommand{\instC}{京都大学}
+% \newcommand{\instD}{東京大学}
+% \newcommand{\instE}{名古屋大学 多元数理科学研究科}
+
+\newcommand{\titleA}{Differential Anderson duals and classification of invertible QFTs}
+% \newcommand{\titleAA}{The $(\infty,\, n)$-category of Bordisms and Topological Quantum Field Theory}
+% \newcommand{\titleB}{位相的弦理論のための2次元の超対称性とトポロジカルツイスト}
+% \newcommand{\titleBB}{Factorization Homology of Unorientable Surfaces (Research Talk)}
+% \newcommand{\titleC}{Toward factorization homological description of Chern-Simons/Wess-Zumino-Witten correspondence}
+% \newcommand{\titleD}{Cobordism hypothesis and three-dimensional TQFTs}
+% \newcommand{\titleE}{Introduction to factorization algebras}
+% \newcommand{\titleEE}{Factorization envelopes and enveloping vertex algebras}
+
+\newcommand{\abst}[5]{
+    \large
+    \textbf{#1}
+    \normalsize
+    
+    \vspace{10pt}
+
+    \textbf{講演者} #2（#3）
+
+    \textbf{講演時間} #4
+
+    \vspace{5pt}
+
+    % \textbf{概要} 
+    \begin{quote}
+        #5
+    \end{quote}
+
+    \vspace{10pt}
+}
+
+\newcommand{\LB}{Lunch Break}
+\newcommand{\Free}{Free Discussion}
+\newcommand{\Party}{懇親会}
+
+\begin{document}
+
+\title{RFCMP2026 \\ Mini Workshop on Invertible Quantum Field Theories}
+\author{京都大学 基礎物理学研究所 研究棟2F K206}
+\date{2026年12月22日 (火) - 23日 (水)}
+\maketitle
+
+このセミナーはハイブリッド形式（対面 \& zoom）で実施します．
+参加登録は \url{https://indico.global/event/19157/} から行なってください
+% \footnote{録画は\url{https://www.youtube.com/playlist?list=PL0NxEH3e9L7CToeQSRKA9XHa3fdIAz_Ae}から視聴できます．}
+．
+% なお，\spkA 氏の講演は録画を行いませんのでご了承ください．
+% 特に，\textbf{対面参加希望者は必ず参加登録を行なってください．}
+
+\section*{12月22日 (火)}
+\vspace{-10pt}
+\begin{table}[H]
+    \centering
+    \begin{tabularx}{0.8\linewidth}{llY}
+        \toprule
+        \multicolumn{1}{l}{\textbf{時間}}
+        &\multicolumn{1}{l}{\textbf{講演者}}
+        &\multicolumn{1}{l}{\textbf{タイトル}} \\
+        \midrule
+        % 10:00-11:30 &\spkA &\titleA \\
+        13:30-14:00 & &会場準備・受付 \\
+        14:00-15:00 &\spkA &\titleA~(Part 1) \\
+        15:15-16:15 &\spkA &\titleA~(Part 2) \\
+        16:30-17:30 &\spkA &\titleA~(Part 3) \\
+        18:00- & &\Party \\
+    \end{tabularx}
+\end{table}%
+
+\section*{12月23日 (水)}
+\vspace{-10pt}
+\begin{table}[H]
+    \centering
+    \begin{tabularx}{0.8\linewidth}{llY}
+        \toprule
+        \multicolumn{1}{l}{\textbf{時間}}
+        &\multicolumn{1}{l}{\textbf{講演者}}
+        &\multicolumn{1}{l}{\textbf{タイトル}} \\
+        \midrule
+        10:00-10:30 & &会場準備・受付 \\
+        10:30-12:00 &\spkA &\titleA~(Part 4) \\
+        12:00-13:30 & &\LB \\
+        13:30-14:30 &\spkA &\titleA~(Part 5) \\
+        15:00-16:00 & &\Free \\
+    \end{tabularx}
+\end{table}%
+
+\section*{\underline{概要集}}
+
+\abst{
+    \titleA
+}{\spkA}{\instA}{13:00-14:30, 15:00-16:30}{
+    Yamashita--Yonekura ``\emph{Differential models for the Anderson dual to bordism theories and invertible QFT's, I and II}"
+    \footnote{
+        \url{https://arxiv.org/abs/2106.09270},~
+        \url{https://arxiv.org/abs/2110.14828}
+    }
+    とそれに関連する話題について解説する．カバーする内容は以下の予定である．
+
+    \begin{itemize}
+        \item Freed--Hopkinsによるinvertible field theoryの分類
+        \item Differential generalized cohomology theory
+        \item Anomalyとの関連
+        \item Segal--Stolz--Teichner paradigmでの役割
+    \end{itemize}
+    
+}
+
+\end{document}
